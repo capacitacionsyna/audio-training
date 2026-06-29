@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Ventas — Audio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --text: #1A1A18;
+    --text-sec: #666660;
+    --text-hint: #999992;
+    --blue-bg: #E6F1FB; --blue-text: #0C447C; --blue-accent: #185FA5;
+    --teal-bg: #E1F5EE; --teal-text: #085041; --teal-accent: #0F6E56;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-accent: #BA7517;
+    --coral-bg: #FAECE7; --coral-text: #712B13; --coral-accent: #993C1D;
+    --purple-bg: #EEEDFE; --purple-text: #3C3489; --purple-accent: #534AB7;
+    --green-bg: #EAF3DE; --green-text: #27500A; --green-accent: #3B6D11;
+    --gray-bg: #F1EFE8; --gray-text: #444441; --gray-accent: #5F5E5A;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow-y: auto; }
+
+  .sidebar-logo { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-logo .logo-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 4px; }
+  .sidebar-logo h1 { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+  .sidebar-brands { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .sidebar-brands .brands-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 6px; }
+
+  .brand-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; margin: 2px 2px 2px 0; }
+  .brand-chip.main { background: var(--blue-bg); color: var(--blue-text); }
+  .brand-chip.other { background: var(--gray-bg); color: var(--gray-text); }
+  .brand-chip.earphones { background: var(--purple-bg); color: var(--purple-text); }
+
+  .nav-menu { padding: 0.75rem 0; flex: 1; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 1.25rem; font-size: 14px; font-weight: 400; color: var(--text-sec); cursor: pointer; border: none; background: none; width: 100%; text-align: left; border-left: 3px solid transparent; transition: all 0.15s ease; font-family: 'DM Sans', sans-serif; }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: var(--bg); color: var(--text); font-weight: 500; border-left-color: var(--text); }
+  .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+  .nav-separator { padding: 8px 1.25rem 4px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-hint); }
+
+  .main { padding: 2rem 2.5rem; max-width: 860px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header { margin-bottom: 1.75rem; }
+  .page-header .breadcrumb { font-size: 12px; color: var(--text-hint); margin-bottom: 6px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .page-header h2 { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .page-header p { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-sec); line-height: 1.65; }
+  .card.featured { border: 2px solid var(--blue-accent); }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-coral { background: var(--coral-bg); color: var(--coral-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-gray { background: var(--gray-bg); color: var(--gray-text); }
+
+  .tip { background: var(--teal-bg); border-left: 3px solid var(--teal-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--teal-text); line-height: 1.6; }
+  .tip strong { color: #04342C; }
+
+  .warn { background: var(--amber-bg); border-left: 3px solid var(--amber-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--amber-text); line-height: 1.6; }
+  .warn strong { color: #412402; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th { padding: 8px 10px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-hint); border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  .brand-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .brand-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .brand-header .name { font-weight: 600; font-size: 15px; }
+  .brand-body { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); line-height: 1.7; }
+  .brand-body p { margin-bottom: 5px; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .feat-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 12px; text-align: center; }
+  .feat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .feat-item h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .feat-item p { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  .perf-wrap { margin-bottom: 8px; }
+  .perf-label { font-size: 11px; color: var(--text-hint); margin-bottom: 3px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .perf-track { background: var(--border); border-radius: 4px; height: 6px; }
+  .perf-bar { height: 6px; border-radius: 4px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; bottom: 0; top: auto; height: auto; width: 100%; border-right: none; border-top: 1px solid var(--border); flex-direction: row; z-index: 100; overflow-x: auto; }
+    .sidebar-logo, .sidebar-brands, .nav-separator { display: none; }
+    .nav-menu { display: flex; padding: 0; }
+    .nav-item { flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 10px; border-left: none; border-top: 3px solid transparent; white-space: nowrap; }
+    .nav-item.active { border-top-color: var(--text); border-left-color: transparent; }
+    .main { padding: 1.25rem 1rem 6rem; }
+    .card-grid, .card-grid-3, .feat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-tag">Manual de ventas</div>
+      <h1>Guía Audio</h1>
+    </div>
+    <div class="sidebar-brands">
+      <div class="brands-label">Marcas principales</div>
+      <span class="brand-chip main">★ Harman Kardon</span>
+      <span class="brand-chip main">★ JBL</span>
+      <div style="margin-top:6px;">
+        <div class="brands-label" style="margin-bottom:4px;">Auriculares</div>
+        <span class="brand-chip earphones">Samsung</span>
+        <span class="brand-chip earphones">Riiing</span>
+        <span class="brand-chip earphones">Motorola</span>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <div class="nav-separator">General</div>
+      <button class="nav-item active" onclick="show('intro', this)">
+        <span class="nav-icon">🎵</span> Conceptos clave
+      </button>
+      <div class="nav-separator">Parlantes</div>
+      <button class="nav-item" onclick="show('parlantes-tipos', this)">
+        <span class="nav-icon">🔊</span> Tipos de parlantes
+      </button>
+      <button class="nav-item" onclick="show('parlantes-marcas', this)">
+        <span class="nav-icon">🏷️</span> Marcas parlantes
+      </button>
+      <div class="nav-separator">Auriculares</div>
+      <button class="nav-item" onclick="show('auri-tipos', this)">
+        <span class="nav-icon">🎧</span> Tipos de auriculares
+      </button>
+      <button class="nav-item" onclick="show('auri-funciones', this)">
+        <span class="nav-icon">✨</span> Funciones clave
+      </button>
+      <button class="nav-item" onclick="show('auri-marcas', this)">
+        <span class="nav-icon">🏷️</span> Marcas auriculares
+      </button>
+      <div class="nav-separator">Venta</div>
+      <button class="nav-item" onclick="show('perfiles', this)">
+        <span class="nav-icon">👤</span> ¿Para quién?
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRO / CONCEPTOS -->
+    <div id="sec-intro" class="section active">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 1</div>
+        <h2>Conceptos clave de audio</h2>
+        <p>Entender estos términos te permite hablar con confianza con cualquier cliente, sea el que sabe mucho o el que nunca compró un parlante.</p>
+      </div>
+
+      <div class="card">
+        <h3>Las preguntas para arrancar la venta</h3>
+        <table>
+          <tr><th>#</th><th>Pregunta</th><th>Por qué importa</th></tr>
+          <tr><td><strong>1</strong></td><td>¿Es para escuchar solo o en grupo?</td><td>Solo → auriculares. Grupo o ambiente → parlante.</td></tr>
+          <tr><td><strong>2</strong></td><td>¿Dónde lo va a usar?</td><td>Casa, exterior, playa, oficina — define tamaño, resistencia y potencia.</td></tr>
+          <tr><td><strong>3</strong></td><td>¿Qué tipo de música escucha?</td><td>Graves → bass potente. Clásica / jazz → fidelidad. Pop → equilibrio.</td></tr>
+          <tr><td><strong>4</strong></td><td>¿Lo lleva a todos lados?</td><td>Portabilidad → batería larga, liviano, resistente al agua.</td></tr>
+          <tr><td><strong>5</strong></td><td>¿Le molesta el ruido de afuera cuando escucha?</td><td>Sí → necesita cancelación de ruido activa (ANC).</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Términos técnicos explicados simple</h3>
+        <table>
+          <tr><th>Término</th><th>Qué significa</th><th>Cómo explicárselo al cliente</th></tr>
+          <tr><td><strong>Watios (W)</strong></td><td>Potencia del sonido</td><td>"Cuánto volumen puede dar el parlante antes de distorsionarse."</td></tr>
+          <tr><td><strong>Hz (frecuencia)</strong></td><td>Rango de sonidos que reproduce</td><td>"Los graves (bajos) están en frecuencias bajas, los agudos en frecuencias altas."</td></tr>
+          <tr><td><strong>dB (decibeles)</strong></td><td>Volumen máximo</td><td>"Qué tan fuerte puede sonar. 90 dB es una aspiradora. 110 dB es un concierto."</td></tr>
+          <tr><td><strong>Bluetooth</strong></td><td>Conexión inalámbrica</td><td>"Se conecta al celular sin cable. El rango típico es 10 a 30 metros."</td></tr>
+          <tr><td><strong>ANC</strong></td><td>Cancelación activa de ruido</td><td>"El auricular escucha el ruido de afuera y genera la onda contraria para eliminarlo."</td></tr>
+          <tr><td><strong>TWS</strong></td><td>True Wireless Stereo</td><td>"Auriculares totalmente inalámbricos — sin cable entre los dos auriculares ni al celular."</td></tr>
+          <tr><td><strong>Impermeabilidad IP</strong></td><td>Resistencia al agua</td><td>"IP67 aguanta la lluvia y salpicaduras. IP68 se puede sumergir brevemente."</td></tr>
+          <tr><td><strong>Graves / bajos</strong></td><td>Frecuencias bajas del sonido</td><td>"El boom del bombo, el bajo del reggaeton, las explosiones en las películas."</td></tr>
+          <tr><td><strong>Agudos</strong></td><td>Frecuencias altas</td><td>"La voz, los instrumentos de cuerda, los platillos de la batería."</td></tr>
+          <tr><td><strong>Soundstage</strong></td><td>Amplitud del espacio sonoro</td><td>"Qué tan grande y envolvente se siente el sonido — como estar en un concierto."</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>¿Parlante o auriculares? — Guía rápida</h3>
+        <div class="card-grid">
+          <div class="card" style="margin-bottom:0; background:var(--bg); border-left: 3px solid var(--blue-accent);">
+            <div class="badge badge-blue">Parlante</div>
+            <h3>🔊 Para compartir el sonido</h3>
+            <p>Escuchar con otras personas, ambientar un espacio, reuniones, fiestas, playa, pileta, escritorio o living.</p>
+            <div class="tip" style="font-size:12px;"><strong>Marcas:</strong> Harman Kardon y JBL</div>
+          </div>
+          <div class="card" style="margin-bottom:0; background:var(--bg); border-left: 3px solid var(--purple-accent);">
+            <div class="badge badge-purple">Auriculares</div>
+            <h3>🎧 Para escuchar en privado</h3>
+            <p>Música personal, llamadas, trabajo, concentración, viajes en transporte, gym, correr, gaming.</p>
+            <div class="tip" style="font-size:12px;"><strong>Marcas:</strong> Samsung, Riiing y Motorola</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARLANTES TIPOS -->
+    <div id="sec-parlantes-tipos" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 2 — Parlantes</div>
+        <h2>Tipos de parlantes</h2>
+        <p>Conocer los distintos tipos te permite hacer la recomendación exacta según dónde y cómo el cliente quiere escuchar música.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">Parlante Bluetooth portátil</span>
+          <span class="badge badge-blue">El más vendido</span>
+        </div>
+        <div class="brand-body">
+          <p>Compacto, inalámbrico y con batería integrada. Se conecta al celular por Bluetooth y va a donde el cliente vaya. El favorito para viajes, playa, pileta, reuniones y uso cotidiano.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué buscar</th></tr>
+            <tr><td>Potencia</td><td>10W a 60W — a más W, más volumen y graves</td></tr>
+            <tr><td>Batería</td><td>8 a 24 horas según el modelo</td></tr>
+            <tr><td>Resistencia al agua</td><td>IP67 o IP68 para uso exterior</td></tr>
+            <tr><td>Alcance Bluetooth</td><td>10 a 30 metros sin obstáculos</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta:</strong> "Es el más versátil — lo lleva a la playa, a la pileta, a una reunión o lo pone en la mesita de noche. JBL y Harman Kardon tienen los mejores portátiles del mercado. La diferencia entre ellos es el sonido — JBL más bass, Harman Kardon más balanceado y premium."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Parlante de escritorio / hogar</span>
+          <span class="badge badge-teal">Para uso fijo</span>
+        </div>
+        <div class="brand-body">
+          <p>Diseñado para quedarse en un lugar fijo — escritorio, living, cocina. Generalmente se conecta al tomacorriente (mayor potencia) aunque algunos también tienen batería. Mejor calidad de sonido que los portátiles del mismo precio porque no necesita optimizar por tamaño.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué buscar</th></tr>
+            <tr><td>Potencia</td><td>30W a 100W+ — mucho más volumen que los portátiles</td></tr>
+            <tr><td>Conectividad</td><td>Bluetooth + AUX + USB + óptico según el modelo</td></tr>
+            <tr><td>Diseño</td><td>Harman Kardon destaca en diseño premium para living</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta:</strong> "Para el living o la cocina, un parlante de escritorio da mucho más volumen y calidad que cualquier portátil. Harman Kardon tiene modelos que son una pieza de decoración — se ven increíbles en cualquier ambiente."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--coral-bg);">
+          <span class="name" style="color: var(--coral-text);">Soundbar</span>
+          <span class="badge badge-coral">Para televisores</span>
+        </div>
+        <div class="brand-body">
+          <p>Barra de sonido diseñada para complementar el audio del televisor. Se conecta por HDMI ARC o Bluetooth y mejora dramáticamente el sonido respecto a los parlantes integrados del TV.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué buscar</th></tr>
+            <tr><td>Canales</td><td>2.0 (estéreo), 2.1 (con subwoofer), 5.1 (surround)</td></tr>
+            <tr><td>Conexión TV</td><td>HDMI ARC / eARC para máxima calidad</td></tr>
+            <tr><td>Dolby Atmos</td><td>Sonido 3D envolvente — disponible en modelos premium</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta cruzada:</strong> "Siempre que un cliente compre un televisor de 50 pulgadas para arriba, ofrecé una soundbar. El sonido de los televisores modernos es muy plano — una soundbar lo transforma completamente. JBL tiene opciones para todos los presupuestos."</div>
+          <div class="warn"><strong>⚠️ Para el vendedor:</strong> Verificar que el televisor tenga HDMI ARC antes de recomendar conexión por HDMI. Si no tiene, siempre puede conectarse por Bluetooth u óptico.</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--purple-bg);">
+          <span class="name" style="color: var(--purple-text);">Parlante con asistente de voz</span>
+          <span class="badge badge-purple">Smart speaker</span>
+        </div>
+        <div class="brand-body">
+          <p>Parlante inteligente con micrófono integrado y asistente de voz (Alexa o Google Assistant). Además de música, responde preguntas, controla dispositivos del hogar y gestiona recordatorios por voz.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Con el smart speaker no necesitás sacar el celular — decís 'Alexa, poné reggaeton' y listo. También puede apagar las luces, poner una alarma o decirte el clima. Para quien tiene casa inteligente, es perfecto."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>¿Cuántos watios necesita el cliente?</h3>
+        <table>
+          <tr><th>Potencia</th><th>Volumen real</th><th>Para qué ambiente</th></tr>
+          <tr><td><strong>5W – 15W</strong></td><td>Uso personal cercano</td><td>Escritorio, habitación, mesita de noche</td></tr>
+          <tr><td><strong>20W – 40W</strong></td><td>Ambiente mediano</td><td>Living, terraza, reunión pequeña</td></tr>
+          <tr><td><strong>40W – 80W</strong></td><td>Ambiente grande</td><td>Patio, quincho, reunión grande</td></tr>
+          <tr><td><strong>80W+</strong></td><td>Fiesta / evento</td><td>Fiestas, locales, eventos al aire libre</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "Para saber cuántos watios necesita, la pregunta es: ¿cuánta gente van a ser y en qué espacio? Para una reunión en casa con 10 personas, con 40W alcanza. Si quiere que retumbe el patio, necesita 80W o más."</div>
+      </div>
+    </div>
+
+    <!-- PARLANTES MARCAS -->
+    <div id="sec-parlantes-marcas" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 3 — Parlantes</div>
+        <h2>Marcas de parlantes</h2>
+        <p>Harman Kardon y JBL son las dos marcas principales — y son del mismo grupo empresarial (Samsung). Cada una tiene una identidad sonora y de diseño distinta.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">★ Harman Kardon</span>
+          <span class="badge badge-blue">Marca principal — Sonido premium y diseño</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Perfil de sonido:</strong> Balanceado, refinado y preciso. Graves presentes pero controlados, medios y agudos muy claros. El sonido más "hi-fi" de las dos marcas.</p>
+          <p><strong>Diseño:</strong> Elegante, minimalista, premium. Los parlantes HK son objetos de diseño — se ven bien en cualquier living o escritorio.</p>
+          <p><strong>Público ideal:</strong> Adultos que escuchan música variada (jazz, clásica, pop, rock), amantes del diseño, quien quiere un parlante que también decore el espacio.</p>
+          <div class="perf-wrap" style="margin-top:10px;">
+            <div class="perf-label">Calidad de audio</div>
+            <div class="perf-track"><div class="perf-bar" style="width:95%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Diseño y estética</div>
+            <div class="perf-track"><div class="perf-bar" style="width:98%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Bass / Graves</div>
+            <div class="perf-track"><div class="perf-bar" style="width:75%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Harman Kardon es el parlante para quien no solo quiere escuchar bien sino que también quiere que se vea bien. El sonido es muy equilibrado — no es agresivo, es refinado. Para jazz, clásica, pop o cualquier género que se aprecia en detalle, es inigualable."</div>
+          <div class="warn"><strong>💬 Diferencial vs JBL:</strong> "Si el cliente quiere design y audio hi-fi → Harman Kardon. Si quiere que retumbe y llene el ambiente → JBL."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--coral-bg);">
+          <span class="name" style="color: var(--coral-text);">★ JBL</span>
+          <span class="badge badge-coral">Marca principal — Bass potente y versatilidad</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Perfil de sonido:</strong> Bass prominente, potente y energético. El sonido más "fiestero" y dinámico. Ideal para reggaeton, trap, electrónica, hip hop y música con graves marcados.</p>
+          <p><strong>Diseño:</strong> Robusto, colorido, juvenil. Los JBL están hechos para el uso intenso — playa, pileta, cancha, viaje.</p>
+          <p><strong>Público ideal:</strong> Jóvenes y adultos activos, amantes de las fiestas, deportistas, quienes buscan un parlante resistente para el exterior.</p>
+          <div class="perf-wrap" style="margin-top:10px;">
+            <div class="perf-label">Calidad de audio</div>
+            <div class="perf-track"><div class="perf-bar" style="width:88%; background:var(--coral-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Diseño y estética</div>
+            <div class="perf-track"><div class="perf-bar" style="width:80%; background:var(--coral-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Bass / Graves</div>
+            <div class="perf-track"><div class="perf-bar" style="width:95%; background:var(--coral-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "JBL es el rey del bass. Si el cliente escucha reggaeton, electrónica o quiere que la fiesta se sienta, JBL es la respuesta. Además es muy resistente — IP67 en la mayoría de los modelos, aguanta la playa, la lluvia, la pileta."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>HK vs JBL — ¿Cuándo recomendar cada uno?</h3>
+        <table>
+          <tr><th>Si el cliente dice…</th><th>Recomendá</th><th>Por qué</th></tr>
+          <tr><td>"Quiero que suene bien en el living"</td><td>Harman Kardon</td><td>Diseño elegante + sonido refinado para ambientes</td></tr>
+          <tr><td>"Es para la playa o la pileta"</td><td>JBL</td><td>IP67/68, resistente, bass potente al aire libre</td></tr>
+          <tr><td>"Escucho mucho reggaeton / electrónica"</td><td>JBL</td><td>Bass prominente y energético</td></tr>
+          <tr><td>"Escucho jazz, clásica, rock"</td><td>Harman Kardon</td><td>Sonido equilibrado y preciso, agudos claros</td></tr>
+          <tr><td>"Quiero algo que quede lindo en mi escritorio"</td><td>Harman Kardon</td><td>Diseño premium, parece una pieza de arte</td></tr>
+          <tr><td>"Es para una fiesta / reunión grande"</td><td>JBL</td><td>Mayor volumen, modelos con más potencia</td></tr>
+          <tr><td>"Quiero el mejor sonido sin importar el diseño"</td><td>Harman Kardon</td><td>Audio hi-fi más refinado</td></tr>
+          <tr><td>"Tengo un presupuesto ajustado"</td><td>JBL</td><td>Más opciones en gama media con excelente calidad</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- AURICULARES TIPOS -->
+    <div id="sec-auri-tipos" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 4 — Auriculares</div>
+        <h2>Tipos de auriculares</h2>
+        <p>Hay tres grandes categorías. Conocerlas te permite hacer la recomendación exacta según el uso y el estilo de vida del cliente.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--purple-bg);">
+          <span class="name" style="color: var(--purple-text);">TWS — True Wireless (in-ear sin cable)</span>
+          <span class="badge badge-purple">El más popular hoy</span>
+        </div>
+        <div class="brand-body">
+          <p>Dos auriculares completamente independientes, sin ningún cable. Vienen en un estuche que los carga. Cada auricular se conecta al celular de forma independiente por Bluetooth.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué tener en cuenta</th></tr>
+            <tr><td>Batería auricular</td><td>4 a 8 horas por carga</td></tr>
+            <tr><td>Batería estuche</td><td>Da 2 a 5 recargas adicionales (total 20–40 hs)</td></tr>
+            <tr><td>ANC</td><td>Disponible en modelos premium</td></tr>
+            <tr><td>Resistencia al agua</td><td>IP54 a IP68 según el modelo</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta:</strong> "Sin cables, sin enredos, el estuche los carga en el bolsillo. Son los favoritos para el gym, correr, el trabajo y el día a día. La clave es preguntarle si quiere cancelación de ruido — eso define si va a gama básica o premium."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Over-ear / On-ear (vincha)</span>
+          <span class="badge badge-teal">El mejor sonido</span>
+        </div>
+        <div class="brand-body">
+          <p>Auriculares con vincha que cubren la oreja (over-ear) o se apoyan sobre ella (on-ear). El mayor tamaño permite drivers más grandes — mejor calidad de sonido y ANC más potente. Inalámbricos o con cable según el modelo.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué tener en cuenta</th></tr>
+            <tr><td>Batería</td><td>20 a 60 horas por carga</td></tr>
+            <tr><td>ANC</td><td>Mucho más efectivo que en TWS por el tamaño</td></tr>
+            <tr><td>Comodidad</td><td>Ideales para sesiones largas — trabajo, viajes, estudio</td></tr>
+            <tr><td>Portabilidad</td><td>Más grandes — vienen con estuche rígido</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta:</strong> "Para quien trabaja desde casa, viaja en avión o necesita concentrarse, los over-ear con ANC son imbatibles. La cancelación de ruido aísla completamente — es como apagar el mundo de afuera."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--amber-bg);">
+          <span class="name" style="color: var(--amber-text);">Neckband (con cable entre auriculares)</span>
+          <span class="badge badge-amber">Deportivos y prácticos</span>
+        </div>
+        <div class="brand-body">
+          <p>Tienen un cable flexible que rodea el cuello. Los auriculares cuelgan cuando no se usan. Batería larga, muy seguros durante el ejercicio y precio accesible. Ideal para quien no quiere perder un auricular TWS.</p>
+          <table style="margin-top:8px;">
+            <tr><th>Característica</th><th>Qué tener en cuenta</th></tr>
+            <tr><td>Batería</td><td>10 a 20 horas por carga</td></tr>
+            <tr><td>Precio</td><td>Más accesibles que TWS de calidad similar</td></tr>
+            <tr><td>Seguridad</td><td>No se pierden — siempre colgados del cuello</td></tr>
+          </table>
+          <div class="tip"><strong>💬 Venta:</strong> "Para quien hace deporte o viaja mucho, el neckband es muy práctico — la batería dura el doble que un TWS y no hay riesgo de perder un auricular. Motorola y Riiing tienen muy buenos modelos a precio accesible."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Comparativa de tipos</h3>
+        <table>
+          <tr><th>Tipo</th><th>Portabilidad</th><th>Calidad de sonido</th><th>Batería</th><th>ANC</th><th>Para quién</th></tr>
+          <tr><td><strong>TWS</strong></td><td>Máxima</td><td>Buena a muy buena</td><td>4–8h + estuche</td><td>Sí (premium)</td><td>Día a día, gym, trabajo</td></tr>
+          <tr><td><strong>Over-ear</strong></td><td>Media</td><td>La mejor</td><td>20–60h</td><td>Sí, muy potente</td><td>Viajes, trabajo concentrado</td></tr>
+          <tr><td><strong>Neckband</strong></td><td>Alta</td><td>Buena</td><td>10–20h</td><td>Algunos modelos</td><td>Deporte, precio accesible</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- AURICULARES FUNCIONES -->
+    <div id="sec-auri-funciones" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 5 — Auriculares</div>
+        <h2>Funciones clave en auriculares</h2>
+        <p>Estas son las funciones que más impactan en la experiencia y que mejor se venden cuando sabés explicarlas bien.</p>
+      </div>
+
+      <div class="card featured">
+        <div class="badge badge-blue">ANC — Cancelación activa de ruido</div>
+        <h3>🤫 La función más buscada hoy</h3>
+        <p>El auricular usa micrófonos para detectar el ruido del ambiente y genera una onda de sonido contraria que lo cancela antes de que llegue al oído. El resultado: el ruido externo desaparece casi por completo.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "¿Viajás en colectivo, subte o avión? ¿Trabajás en un ambiente ruidoso? Con ANC es como apagar el mundo de afuera — no escuchás nada salvo lo que estás reproduciendo. Una vez que lo probás no querés volver atrás."</div>
+        <div class="warn"><strong>⚠️ Para el vendedor:</strong> El ANC consume más batería. Aclararselo al cliente si pregunta por la duración. Muchos modelos permiten activarlo o desactivarlo según la necesidad.</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">Modo transparencia / Ambient sound</div>
+        <h3>👂 Lo opuesto al ANC</h3>
+        <p>Amplifica el sonido del ambiente para que el cliente pueda escuchar lo que pasa alrededor sin sacarse los auriculares. Ideal para caminar por la calle, hacer compras o escuchar un anuncio en el aeropuerto.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "Con el modo transparencia podés hablar con alguien sin sacarte los auriculares. El micrófono capta el ambiente y lo mezcla con la música. Muy útil en el día a día."</div>
+      </div>
+
+      <div class="card">
+        <h3>Otras funciones importantes</h3>
+        <div class="feat-grid">
+          <div class="feat-item">
+            <div class="feat-icon">📞</div>
+            <h4>Llamadas con micrófono</h4>
+            <p>Micrófono integrado para hablar sin sacar el celular. La calidad varía mucho entre modelos.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">💧</div>
+            <h4>Resistencia al agua (IP)</h4>
+            <p>IP54 para sudor y lluvia leve. IP67/68 para uso intenso y deportes acuáticos.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🤖</div>
+            <h4>Asistente de voz</h4>
+            <p>Activar Google, Siri o Bixby con un toque sin sacar el celular.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">⚡</div>
+            <h4>Carga rápida</h4>
+            <p>15 minutos de carga = 1–2 horas de uso. Muy valorado por clientes ocupados.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🎛️</div>
+            <h4>Controles táctiles</h4>
+            <p>Tocar el auricular para pausar, cambiar canción, subir volumen o atender llamadas.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">📱</div>
+            <h4>Multipoint</h4>
+            <p>Conectarse a dos dispositivos a la vez — celular y notebook simultáneamente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Bluetooth — Versiones y lo que significan</h3>
+        <table>
+          <tr><th>Versión BT</th><th>Alcance</th><th>Estabilidad</th><th>Consumo</th></tr>
+          <tr><td><strong>BT 5.0</strong></td><td>~30 metros</td><td>Buena</td><td>Eficiente</td></tr>
+          <tr><td><strong>BT 5.2 / 5.3</strong></td><td>~30+ metros</td><td>Muy buena, menor latencia</td><td>Muy eficiente</td></tr>
+          <tr><td><strong>BT 5.4</strong></td><td>~50 metros</td><td>Excelente, Auracast</td><td>Máxima eficiencia</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Para el cliente:</strong> "BT 5.2 o superior es lo recomendable hoy — la conexión es más estable, no se corta si ponés el celular en el bolsillo y la batería dura más."</div>
+      </div>
+    </div>
+
+    <!-- AURICULARES MARCAS -->
+    <div id="sec-auri-marcas" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 6 — Auriculares</div>
+        <h2>Marcas de auriculares</h2>
+        <p>Para auriculares trabajamos principalmente con Samsung, Riiing y Motorola. Cada una cubre un segmento distinto del mercado.</p>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">Samsung Galaxy Buds</span>
+          <span class="badge badge-blue">Premium — El mejor del segmento</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Tipo:</strong> TWS (in-ear inalámbrico)</p>
+          <p><strong>Diferencial:</strong> Integración total con celulares Samsung Galaxy. ANC muy potente, modo transparencia, sonido premium, diseño compacto y elegante. Si el cliente tiene Samsung, los Galaxy Buds se configuran automáticamente.</p>
+          <div class="perf-wrap" style="margin-top:8px;">
+            <div class="perf-label">Calidad de audio</div>
+            <div class="perf-track"><div class="perf-bar" style="width:92%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">ANC</div>
+            <div class="perf-track"><div class="perf-bar" style="width:90%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Batería total (con estuche)</div>
+            <div class="perf-track"><div class="perf-bar" style="width:78%; background:var(--blue-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Si el cliente tiene celular Samsung, los Galaxy Buds son la combinación perfecta. Se conectan solos, tienen el mejor ANC del segmento y el sonido es excelente. Es la venta cruzada natural cuando el cliente ya lleva un Samsung."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--purple-bg);">
+          <span class="name" style="color: var(--purple-text);">Riiing</span>
+          <span class="badge badge-purple">Mejor precio/valor</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Tipo:</strong> TWS y neckband</p>
+          <p><strong>Diferencial:</strong> Excelente relación precio-calidad. Modelos con ANC a un precio muy accesible, buena duración de batería, compatibles con cualquier celular (Android e iOS). La opción para quien quiere buenas prestaciones sin pagar premium.</p>
+          <div class="perf-wrap" style="margin-top:8px;">
+            <div class="perf-label">Calidad de audio</div>
+            <div class="perf-track"><div class="perf-bar" style="width:72%; background:var(--purple-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Relación precio/valor</div>
+            <div class="perf-track"><div class="perf-bar" style="width:96%; background:var(--purple-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Batería total (con estuche)</div>
+            <div class="perf-track"><div class="perf-bar" style="width:85%; background:var(--purple-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Riiing es la mejor relación precio-calidad del local. Tienen ANC, son cómodos, duran mucho y funcionan con cualquier celular. Para quien quiere un buen auricular sin gastar de más, es la elección obvia."</div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Motorola</span>
+          <span class="badge badge-teal">Accesible y confiable</span>
+        </div>
+        <div class="brand-body">
+          <p><strong>Tipo:</strong> TWS y neckband</p>
+          <p><strong>Diferencial:</strong> Marca muy reconocida que genera confianza en el cliente. Buenos auriculares a precio accesible, larga duración de batería especialmente en neckband, compatibles con Android e iOS.</p>
+          <div class="perf-wrap" style="margin-top:8px;">
+            <div class="perf-label">Calidad de audio</div>
+            <div class="perf-track"><div class="perf-bar" style="width:68%; background:var(--teal-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Relación precio/valor</div>
+            <div class="perf-track"><div class="perf-bar" style="width:88%; background:var(--teal-accent);"></div></div>
+          </div>
+          <div class="perf-wrap">
+            <div class="perf-label">Batería</div>
+            <div class="perf-track"><div class="perf-bar" style="width:82%; background:var(--teal-accent);"></div></div>
+          </div>
+          <div class="tip"><strong>💬 Venta:</strong> "Motorola es una marca que todo el mundo conoce y confía. Sus auriculares son simples, suenan bien, duran mucho — especialmente los neckband — y el precio es muy conveniente. Para el cliente que no quiere complicarse, Motorola es una garantía."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>¿Qué marca de auriculares para cada cliente?</h3>
+        <table>
+          <tr><th>Situación del cliente</th><th>Marca</th><th>Argumento</th></tr>
+          <tr><td>Tiene celular Samsung</td><td>Samsung Galaxy Buds</td><td>Integración automática + mejor ANC</td></tr>
+          <tr><td>Quiere calidad sin pagar premium</td><td>Riiing</td><td>ANC + buena batería + precio accesible</td></tr>
+          <tr><td>Quiere marca reconocida a buen precio</td><td>Motorola</td><td>Confianza de marca + precio conveniente</td></tr>
+          <tr><td>Hace mucho deporte</td><td>Riiing neckband / Motorola neckband</td><td>Seguridad + batería larga + precio</td></tr>
+          <tr><td>Viaja mucho / trabaja concentrado</td><td>Samsung Galaxy Buds</td><td>Mejor ANC del segmento</td></tr>
+          <tr><td>Es regalo económico</td><td>Riiing / Motorola</td><td>Buena presentación + precio bajo</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- PERFILES -->
+    <div id="sec-perfiles" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 7</div>
+        <h2>¿Para quién es cada producto?</h2>
+        <p>Con dos preguntas al cliente podés determinar exactamente qué necesita. Acá los perfiles más comunes con recomendación directa.</p>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-coral">🎉 Para fiestas y reuniones</div>
+        <h3>Quiere que retumbe, que aguante el exterior y que dure la noche</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> JBL (portátil o grande según el ambiente). "JBL es el parlante de las fiestas. Bass potente, resistente, batería larga. Si es para interior, con un modelo mediano alcanza. Si es para el patio o la pileta, necesitamos los más potentes."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-blue">🛋️ Para el living o escritorio</div>
+        <h3>Quiere buen sonido en casa, que se vea bien y que reproduzca todo</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> Harman Kardon. "Para el living, Harman Kardon es la elección — suena muy bien con cualquier género y se ve espectacular. Es una pieza de diseño además de un parlante."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">🏖️ Para la playa o la pileta</div>
+        <h3>Necesita que resista el agua, la arena y los golpes</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> JBL (IP67/68). "Para el agua, JBL es el referente. Tiene modelos flotantes, resistentes a la arena y con correa para colgar. Es el parlante de exterior por excelencia."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">🎧 Para el gym o correr</div>
+        <h3>Necesita auriculares que no se caigan, resistan el sudor y duren el entrenamiento</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> Riiing o Motorola (neckband o TWS deportivo con IP). "Para el gym, lo más importante es que no se caigan y aguanten el sudor. Un neckband es muy seguro y la batería dura mucho más que un TWS básico."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-amber">✈️ Para viajes o trabajo con concentración</div>
+        <h3>Quiere aislarse del ruido, trabajar en silencio o viajar sin escuchar el motor</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung Galaxy Buds (ANC) o auriculares over-ear con ANC. "Para viajes y trabajo, el ANC es la función más importante. Samsung Galaxy Buds tienen uno de los mejores ANC del mercado en formato in-ear. Si quiere aislamiento máximo, un over-ear es todavía más potente."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-gray">🎁 Para regalar</div>
+        <h3>No sabe exactamente qué quiere el otro, busca algo lindo y funcional</h3>
+        <div class="tip"><strong>💬 Recomendación:</strong> JBL (parlante portátil) o Riiing (auriculares TWS). "Para regalo, JBL portátil es una opción muy segura — todo el mundo lo conoce, se ve bien y es muy útil. En auriculares, Riiing tiene una muy buena presentación a precio conveniente."</div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen de cierre de venta</h3>
+        <table>
+          <tr><th>Perfil</th><th>Producto</th><th>Marca</th><th>Argumento clave</th></tr>
+          <tr><td>Fiesta / reunión</td><td>Parlante portátil / grande</td><td>JBL</td><td>Bass potente + resistente + batería larga</td></tr>
+          <tr><td>Living / escritorio</td><td>Parlante hogar</td><td>Harman Kardon</td><td>Diseño premium + sonido refinado</td></tr>
+          <tr><td>Playa / pileta / exterior</td><td>Parlante portátil IP67/68</td><td>JBL</td><td>Resistencia al agua + robustez</td></tr>
+          <tr><td>TV / cine en casa</td><td>Soundbar</td><td>JBL / Harman Kardon</td><td>Audio envolvente para TV</td></tr>
+          <tr><td>Gym / deporte</td><td>TWS deportivo / neckband</td><td>Riiing / Motorola</td><td>IP + batería + precio</td></tr>
+          <tr><td>Viajes / concentración</td><td>TWS o over-ear con ANC</td><td>Samsung</td><td>Mejor ANC del segmento</td></tr>
+          <tr><td>Uso diario / regalo</td><td>TWS</td><td>Riiing / Motorola</td><td>Precio accesible + calidad probada</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
